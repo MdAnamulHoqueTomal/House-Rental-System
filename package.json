@@ -1,0 +1,51 @@
+{
+  "name": "property-rental-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production property-rental platform with independent React and Express applications.",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/contracts"
+  ],
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "predev": "npm run build -w @rental/contracts",
+    "dev": "concurrently -n API,WEB -c yellow,cyan \"npm run dev -w @rental/backend\" \"npm run dev -w @rental/frontend\"",
+    "build": "npm run build -w @rental/contracts && npm run build -w @rental/backend && npm run build -w @rental/frontend",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "pretest": "npm run build -w @rental/contracts",
+    "test": "npm run test:architecture && npm run test --workspaces --if-present",
+    "test:architecture": "node scripts/verify-architecture.mjs",
+    "test:coverage": "npm run test:coverage -w @rental/contracts && npm run test:coverage -w @rental/backend && npm run test:coverage -w @rental/frontend",
+    "test:performance": "node scripts/verify-performance-budgets.mjs",
+    "pretest:e2e": "npm run build -w @rental/contracts",
+    "test:e2e": "node scripts/run-playwright.mjs",
+    "test:all": "npm run lint && npm run format:check && npm run test:coverage && npm run build && npm run test:performance && npm run test:e2e",
+    "security:secrets": "node scripts/verify-no-secrets.mjs",
+    "setup:github": "node scripts/configure-github.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.62.0",
+    "@types/node": "24.13.3",
+    "concurrently": "10.0.4",
+    "eslint": "10.8.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.3",
+    "globals": "17.8.0",
+    "prettier": "3.9.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.65.0"
+  },
+  "allowScripts": {
+    "esbuild@0.27.0": true,
+    "esbuild@0.28.1": true,
+    "mongodb-memory-server@11.2.0": true
+  }
+}

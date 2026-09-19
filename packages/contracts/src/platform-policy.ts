@@ -1,0 +1,45 @@
+export const PLATFORM_POLICY = {
+  viewingSlots: {
+    minimumPerListing: 1,
+    maximumPerListing: 20,
+    minimumCapacity: 1,
+    maximumCapacity: 10,
+    minimumDurationMinutes: 30,
+    maximumDurationMinutes: 120,
+    minimumLeadHours: 24,
+    schedulingHorizonDays: 90,
+    editCutoffHours: 24,
+  },
+  alternateTime: {
+    maximumActionsPerVisit: 5,
+    maximumPendingHours: 48,
+    responseCutoffHoursBeforeStart: 12,
+    reasonMinimumLength: 10,
+    reasonMaximumLength: 500,
+  },
+  reporting: {
+    timezone: "Asia/Dhaka",
+    maximumCustomRangeDays: 366,
+    maximumTopResults: 20,
+  },
+  propertyViews: {
+    retentionMonths: 25,
+    countMode: "ELIGIBLE_DETAIL_REQUESTS",
+    storesRawIpOrFingerprint: false,
+  },
+  payments: {
+    provider: "SSLCOMMERZ",
+    currency: "BDT",
+    checkoutSessionMinutes: 30,
+    awaitingPaymentReviewHours: 24,
+    maximumInitiationsPerHour: 3,
+    contactReleaseBoundary: "VERIFIED_IPN",
+    revenueRecognition: "CONFIRMED_LEDGER",
+  },
+  reports: {
+    initialFormat: "PDF",
+    maximumExportRows: 10_000,
+    nativePdfEnabled: true,
+    schemaVersion: 1,
+  },
+} as const;
