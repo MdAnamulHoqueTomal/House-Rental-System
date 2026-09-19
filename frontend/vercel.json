@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://property-rental-platform-backend.vercel.app/api/v1/:path*"
+      "destination": "https://house-rental-system-backend.vercel.app/api/v1/:path*"
     },
     {
       "source": "/(.*)",
